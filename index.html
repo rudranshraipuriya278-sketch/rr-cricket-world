@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RR CRICKET WORLD</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+background:#050a13;color:white;
+font-family:Arial,sans-serif;
+min-height:100vh;
+}
+.hero{
+min-height:520px;
+padding:25px 18px;
+position:relative;
+overflow:hidden;
+background:
+linear-gradient(0deg,#050a13 0%,transparent 85%),
+linear-gradient(120deg,#06162b,#123d52 55%,#08101e);
+}
+.hero:before{
+content:"";
+position:absolute;
+width:300px;height:300px;
+border:2px solid #f7bd43;
+border-radius:50%;
+left:50%;top:90px;
+transform:translateX(-50%);
+box-shadow:0 0 80px #e9a72b55;
+}
+.top{
+display:flex;justify-content:space-between;
+align-items:center;position:relative;
+}
+.logo{font-size:22px;font-weight:900;color:#ffd15c}
+.menu{color:#d6dfed;font-size:13px}
+.heroContent{
+position:relative;text-align:center;
+padding-top:100px;
+}
+.tag{
+color:#ffc94c;letter-spacing:4px;
+font-size:11px;font-weight:bold;
+}
+h1{
+font-size:clamp(36px,9vw,64px);
+line-height:1.05;margin:18px 0;
+font-weight:1000;
+text-shadow:0 5px 25px #000;
+}
+h1 span{color:#ffc94c}
+.subtitle{color:#b9c9dc;font-size:14px}
+.play{
+margin:30px auto 0;
+width:220px;padding:17px;
+border:0;border-radius:8px;
+background:linear-gradient(120deg,#ffe08a,#e9a72b);
+font-size:17px;font-weight:900;
+letter-spacing:1px;
+}
+section{padding:25px 18px}
+.heading{
+font-size:20px;margin-bottom:17px;
+}
+.heading span{color:#ffc94c}
+.modes{
+display:grid;grid-template-columns:1fr 1fr;
+gap:12px;
+}
+.mode{
+min-height:125px;
+padding:18px 14px;
+border:1px solid #26374a;
+border-radius:12px;
+background:linear-gradient(145deg,#14253b,#091321);
+text-align:left;
+}
+.mode .emoji{font-size:28px}
+.mode h3{margin:12px 0 5px;font-size:16px}
+.mode p{color:#9aabc0;font-size:11px}
+.mode:active{border-color:#ffc94c}
+.feature{
+margin-top:14px;padding:22px;
+border-radius:12px;
+background:linear-gradient(120deg,#162d43,#101522);
+border:1px solid #33465b;
+}
+.feature h2{color:#ffd15c;margin-bottom:8px}
+.feature p{color:#b7c5d5;font-size:13px;line-height:1.6}
+button{cursor:pointer}
+#status{
+text-align:center;
+padding:18px;color:#ffce5a;
+font-size:14px;
+}
+footer{
+text-align:center;padding:25px;
+color:#8495a9;border-top:1px solid #26374a;
+font-size:12px;
+}
+@media(min-width:650px){
+.modes{grid-template-columns:repeat(3,1fr)}
+.hero{min-height:570px}
+}
+</style>
+</head>
+<body>
+<div class="hero">
+<div class="top">
+<div class="logo">🏏 RR CRICKET</div>
+<div class="menu">THE ULTIMATE CRICKET EXPERIENCE</div>
+</div>
+<div class="heroContent">
+<div class="tag">WELCOME TO THE WORLD OF CRICKET</div>
+<h1>RR <span>CRICKET</span><br>WORLD</h1>
+<p class="subtitle">BUILD YOUR TEAM. RULE THE STADIUM.</p>
+<button class="play" onclick="show('WELCOME TO RR CRICKET WORLD')">
+▶ ENTER GAME
+</button>
+</div>
+</div>
+
+<section>
+<div class="heading">GAME <span>MODES</span></div>
+<div class="modes">
+<div class="mode" onclick="show('QUICK PLAY')">
+<div class="emoji">🏏</div>
+<h3>QUICK PLAY</h3>
+<p>Jump straight into a match.</p>
+</div>
+<div class="mode" onclick="show('LEAGUE')">
+<div class="emoji">🏆</div>
+<h3>LEAGUE</h3>
+<p>Build your championship team.</p>
+</div>
+<div class="mode" onclick="show('CAREER')">
+<div class="emoji">⭐</div>
+<h3>CAREER</h3>
+<p>Become a cricket legend.</p>
+</div>
+<div class="mode" onclick="show('WORLD CUP')">
+<div class="emoji">🌍</div>
+<h3>WORLD CUP</h3>
+<p>Compete for global glory.</p>
+</div>
+<div class="mode" onclick="show('PRACTICE')">
+<div class="emoji">🎯</div>
+<h3>PRACTICE</h3>
+<p>Master your cricket skills.</p>
+</div>
+<div class="mode" onclick="show('SETTINGS')">
+<div class="emoji">⚙️</div>
+<h3>SETTINGS</h3>
+<p>Customize your experience.</p>
+</div>
+</div>
+<div class="feature">
+<h2>🏟️ YOUR CRICKET UNIVERSE</h2>
+<p>Experience competitive cricket, team building, player auctions, batting, bowling and fielding in RR Cricket World.</p>
+</div>
+</section>
+
+<div id="status">SELECT A GAME MODE TO BEGIN</div>
+<footer>RR CRICKET WORLD © 2026<br>THE GAME IS YOURS.</footer>
+
+<script>
+function show(name){
+document.getElementById('status').innerText=
+name+' — GAME MODE SELECTED';
+}
+</script>
+</body>
+  </html>
+  
