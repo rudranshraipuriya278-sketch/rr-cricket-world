@@ -1,0 +1,59 @@
+
+:root {
+  --gold: #ffc94c;
+  --dark: #050a13;
+  --panel: #14253b;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--dark);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.game-button {
+  background: linear-gradient(120deg, #ffe08a, #e9a72b);
+  color: #101827;
+  border: none;
+  border-radius: 9px;
+  padding: 15px 25px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.game-panel {
+  background: linear-gradient(145deg, #19334d, #091321);
+  border: 1px solid #354a60;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.game-title {
+  color: var(--gold);
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+@media (min-width: 700px) {
+  .game-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
