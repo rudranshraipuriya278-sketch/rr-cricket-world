@@ -1,0 +1,87 @@
+
+const RRGame = {
+  mode: null,
+  team: null,
+  opponent: null,
+  overs: 5,
+  score: 0,
+  wickets: 0,
+  balls: 0,
+
+  selectMode(mode) {
+    this.mode = mode;
+    this.notify(mode + " MODE SELECTED");
+  },
+
+  selectTeam(team) {
+    this.team = team;
+    this.notify(team + " SELECTED");
+  },
+
+  selectOpponent(team) {
+    this.opponent = team;
+    this.notify("OPPONENT: " + team);
+  },
+
+  startMatch() {
+    if (!this.mode || !this.team || !this.opponent) {
+      this.notify("SELECT MODE AND BOTH TEAMS FIRST");
+      return;
+    }
+
+    this.score = 0;
+    this.wickets = 0;
+    this.balls = 0;
+
+    this.notify("MATCH READY: " + this.team + " VS " + this.opponent);
+  },
+
+  addRuns(runs) {
+    if (this.wickets >= 10 || this.balls >= this.overs * 6) {
+      this.notify("INNINGS FINISHED");
+      return;
+    }
+
+    this.score += runs;
+    this.balls++;
+
+    this.updateScore();
+  },
+
+  addWicket() {
+    if (this.wickets >= 10 || this.balls >= this.overs * 6) {
+      this.notify("INNINGS FINISHED");
+      return;
+    }
+
+    this.wickets++;
+    this.balls++;
+    this.updateScore();
+  },
+
+  updateScore() {
+    const over = Math.floor(this.balls / 6);
+    const ball = this.balls % 6;
+
+    const score = document.getElementById("rr-score");
+
+    if (score) {
+      score.textContent =
+        this.score + "/" + this.wickets +
+        " (" + over + "." + ball + ")";
+    }
+  },
+
+  notify(message) {
+    const status = document.getElementById("status");
+
+    if (status) {
+      status.textContent = message;
+    }
+
+    console.log("[RR CRICKET]", message);
+  }
+};
+
+window.RRGame = RRGame;
+      
